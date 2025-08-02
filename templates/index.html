@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.Title}}</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Verdana, Geneva, Tahoma, sans-serif; margin: 20px; }
+        .subject { border: 1px solid #ccc; margin: 10px 0; padding: 10px; border-radius: 5px; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>{{.Title}}</h1>
+    <a href="/add">Додати новий предмет</a> | <a href="/stats">Статистика</a>
+    {{if .Subjects}}
+        {{range .Subjects}}
+        <div class="subject">
+            <strong>{{.Name}}</strong> — Оцінка: {{.Grade}}/12
+            <br>
+            <a href="/view?id={{.ID}}">Переглянути деталі</a>
+        </div>
+        {{end}}
+        <p>Всього предметів: {{len .Subjects}}</p>
+    {{else}}
+        <p>Немає доданих предметів</p>
+    {{end}}
+</body>
+</html>

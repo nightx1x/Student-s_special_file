@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.Title}}</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Verdana, Geneva, Tahoma, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, textarea { width: 300px; padding: 5px; margin-top: 3px; }
+        button { margin-top: 15px; padding: 8px 15px; }
+        .error { color: #dc3545; }
+        .success { color: #28a745; }
+        a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>{{.Title}}</h1>
+    <a href="/">← Повернутися до списку предметів</a>
+    {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+    {{if .Success}}<p class="success">{{.Success}}</p>{{end}}
+    <form method="POST" action="/add">
+        <label for="name">Назва предмету *</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="grade">Оцінка (0–12) *</label>
+        <input id="grade" name="grade" type="number" min="0" max="12" required>
+
+        <label for="notes">Нотатки</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+
+        <button type="submit">Додати предмет</button>
+    </form>
+</body>
+</html>

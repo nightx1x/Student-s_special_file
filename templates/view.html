@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.Title}}</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Verdana, Geneva, Tahoma, sans-serif; margin: 20px; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        .error { color: #dc3545; }
+        .subject-details { border: 1px solid #ccc; padding: 15px; border-radius: 5px; max-width: 400px;}
+    </style>
+</head>
+<body>
+    <h1>{{.Title}}</h1>
+    <a href="/">← Повернутися до списку предметів</a>
+
+    {{if .Error}}
+        <p class="error">{{.Error}}</p>
+    {{else if .Subject}}
+        <div class="subject-details">
+            <p><strong>ID:</strong> {{.Subject.ID}}</p>
+            <p><strong>Назва:</strong> {{.Subject.Name}}</p>
+            <p><strong>Оцінка:</strong> {{.Subject.Grade}}/12</p>
+            <p><strong>Нотатки:</strong> {{if .Subject.Notes}}{{.Subject.Notes}}{{else}}—{{end}}</p>
+        </div>
+    {{else}}
+        <p>Інформація про предмет відсутня.</p>
+    {{end}}
+</body>
+</html>

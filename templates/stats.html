@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.Title}}</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Verdana, Geneva, Tahoma, sans-serif; margin: 20px; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        .stat { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>{{.Title}}</h1>
+    <a href="/">← Повернутися до списку предметів</a>
+
+    {{if .HasSubjects}}
+        <div class="stat"><strong>Всього предметів:</strong> {{.Count}}</div>
+        <div class="stat"><strong>Середній бал:</strong> {{printf "%.1f" .Average}}/12</div>
+        <div class="stat"><strong>Найкраща оцінка:</strong> {{.Best.Grade}}/12 ({{.Best.Name}})</div>
+        <div class="stat"><strong>Найгірша оцінка:</strong> {{.Worst.Grade}}/12 ({{.Worst.Name}})</div>
+    {{else}}
+        <p>Немає доступних предметів.</p>
+    {{end}}
+</body>
+</html>
